@@ -19,15 +19,12 @@ jobs:
           from PIL import Image, ImageOps
           import os
           mapping = {
-          'browser-download-20261227T195356.210683899Z-32-Gemini_Generated_Image_51db86fd19c3afd7.jpeg': 'pearl-staircase-ascent.jpg',
-          'browser-download-20261227T195549.593391607Z-33-Gemini_Generated_Image_233d8ebc662980a3.jpeg': 'chestnut-snow-embrace.jpg',
-          'browser-download-20261227T195721.677643946Z-34-Gemini_Generated_Image_7b39b70125ee2e0a.jpeg': 'berry-lip-selfie.jpg',
-          'browser-download-20261227T195856.794507213Z-35-Gemini_Generated_Image_6332a613ff3e3cd5.jpeg': 'red-knit-wall-solitude.jpg',
-          'browser-download-20261227T200027.940506356Z-36-Gemini_Generated_Image_04a167e46f1fdd15.jpeg': 'polka-dot-mirror-glamour.jpg',
-          'browser-download-20261227T200200.842028558Z-37-Gemini_Generated_Image_b31e0fbad0483bf9.jpeg': 'moody-angled-flash-portrait.jpg',
-          'browser-download-20261227T200333.971398156Z-38-Gemini_Generated_Image_e347286d645c8e73.jpeg': 'muted-turquoise-shore.jpg',
-          'browser-download-20261227T200508.827098025Z-39-Gemini_Generated_Image_c2abe2dbdcd487c5.jpeg': 'graphite-hoodie-intimacy.jpg',
-          'browser-download-20261227T200857.977396134Z-41-Gemini_Generated_Image_a6ded90c3754ad15.jpeg': 'moody-foliage-seated-portrait.jpg',
+          'browser-download-20261227T201707.910985003Z-0-Gemini_Generated_Image_20f3b9f277f32cb7.jpeg': 'amber-doorway-shadows.jpg',
+          'browser-download-20261227T201850.860595295Z-1-Gemini_Generated_Image_e9f3b3225a7c8628.jpeg': 'twilight-trench-promenade.jpg',
+          'browser-download-20261227T202032.973996311Z-2-Gemini_Generated_Image_d610476265ca1582.jpeg': 'teal-velvet-paparazzi.jpg',
+          'browser-download-20261227T202354.488696706Z-4-Gemini_Generated_Image_fbeebf38b0f5ad22.jpeg': 'wood-panel-evening-profile.jpg',
+          'browser-download-20261227T202503.533059718Z-5-Gemini_Generated_Image_99c3bb08d0673963.jpeg': 'moody-satin-bouquet.jpg',
+          'browser-download-20261227T202958.239931891Z-8-Gemini_Generated_Image_4f9410f74cc663d3.jpeg': 'moody-black-white-portrait-window-shadow.jpg',
           }
           for src_name, dst_name in mapping.items():
               src = os.path.join('images', src_name)
