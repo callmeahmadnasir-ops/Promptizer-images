@@ -42,7 +42,7 @@ jobs:
             'browser-download-20261227T100217.516419350Z-7-Gemini_Generated_Image_5d943172d412cade.jpeg': 'g-class-underground-transit.jpg',
             'browser-download-20261227T100243.213844340Z-8-Gemini_Generated_Image_b495664260f114cc.jpeg': 'midnight-digital-glow.jpg',
             'browser-download-20261227T100302.678134038Z-9-Gemini_Generated_Image_c827df8b654fc81f.jpeg': 'overcast-pine-profile.jpg',
-            'browser-download-20261227T100328.544794038Z-10-Gemini_Generated_Image_3da14fe426636447.jpeg': 'muted-peony-mirror.jpg',
+            'browser-download-20261227T100328.544794038Z-10-Gemini_Generated_Image_3da14fe426636447.jpeg': 'muted-peony-mirror.jpg',             'browser-download-20261227T113912.870927392Z-0-Gemini_Generated_Image_7e4659265912fd46.jpeg': 'steel-elevator-mirror-selfie.jpg',             'browser-download-20261227T114021.352463260Z-1-Gemini_Generated_Image_d481455e9f6c0165.jpeg': 'caramel-beanie-cafe.jpg',             'browser-download-20261227T114144.725544074Z-2-Gemini_Generated_Image_eaa28785a54b9da2.jpeg': 'businessman-photo-prompt-in-a-luxury-car.jpg',             'browser-download-20261227T114243.832931151Z-3-Gemini_Generated_Image_8e8ebedb0d9995f9.jpeg': 'executive-portrait.jpg',
           }
           for src_name, dst_name in mapping.items():
               src = os.path.join('images', src_name)
