@@ -1,0 +1,54 @@
+name: Optimize images
+on:
+  push:
+    paths:
+      - 'images/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resize rename and compress new images
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageOps
+          import os
+          mapping = {
+          'browser-download-20261227T075846.367497773Z-0-Gemini_Generated_Image_93475dd4592c6973.jpeg': 'snowy-fur-diagonal.jpg',
+          'browser-download-20261227T080058.989983096Z-1-Gemini_Generated_Image_744722afdc6d040f.jpeg': 'misty-mountain-knit.jpg',
+          'browser-download-20261227T080116.556162490Z-2-Gemini_Generated_Image_744722afdc6d040f.jpeg': 'snowy-red-convertible.jpg',
+          'browser-download-20261227T080135.065368033Z-3-Gemini_Generated_Image_744722afdc6d040f.jpeg': 'frosted-fur-ushanka.jpg',
+          'browser-download-20261227T080425.978679308Z-4-Gemini_Generated_Image_f894507ba7b7480c.jpeg': 'ivory-frozen-luxe.jpg',
+          'browser-download-20261227T080442.954648859Z-5-Gemini_Generated_Image_f894507ba7b7480c.jpeg': 'olive-sofa-fox-eyes.jpg',
+          'browser-download-20261227T080500.437990933Z-6-Gemini_Generated_Image_f894507ba7b7480c.jpeg': 'pink-jacket-snowy-courtyard.jpg',
+          'browser-download-20261227T080726.087932924Z-7-Gemini_Generated_Image_1ec8063d9d8216be.jpeg': 'serene-shoreline-grace.jpg',
+          'browser-download-20261227T080745.507864716Z-8-Gemini_Generated_Image_1ec8063d9d8216be.jpeg': 'muted-gondola-reverie.jpg',
+          'browser-download-20261227T080803.627246610Z-9-Gemini_Generated_Image_1ec8063d9d8216be.jpeg': 'glossy-winter-streetwear.jpg',
+          'browser-download-20261227T080907.552454290Z-10-Gemini_Generated_Image_5cefd0c78effa960.jpeg': 'frozen-pinterest-confidence.jpg',
+          'browser-download-20261227T080924.715648191Z-11-Gemini_Generated_Image_5cefd0c78effa960.jpeg': 'ivory-winter-glow.jpg',
+          'browser-download-20261227T080943.191279459Z-12-Gemini_Generated_Image_5cefd0c78effa960.jpeg': 'frosty-tulip-elegance.jpg',
+          }
+          for src_name, dst_name in mapping.items():
+              src = os.path.join('images', src_name)
+              if not os.path.exists(src):
+                  print('missing', src_name)
+                  continue
+              dst = os.path.join('images', dst_name)
+              im = Image.open(src)
+              im = ImageOps.exif_transpose(im).convert('RGB')
+              im.thumbnail((900, 900), Image.LANCZOS)
+              im.save(dst, 'JPEG', quality=82, optimize=True)
+              os.remove(src)
+              print(dst, im.size, os.path.getsize(dst))
+          PY
+      - name: Commit optimized images
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add images
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Optimize images: max 900x900 JPEG quality 82' && git push; fi
