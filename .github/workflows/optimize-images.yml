@@ -19,12 +19,11 @@ jobs:
           from PIL import Image, ImageOps
           import os
           mapping = {
-          'browser-download-20261227T182354.911770090Z-0-Gemini_Generated_Image_a26e639324258827.jpeg': 'flashlit-snow-trail.jpg',
-          'browser-download-20261227T182535.321747424Z-1-Gemini_Generated_Image_a088f0c899d09754.jpeg': 'midnight-puffer-snowfall.jpg',
-          'browser-download-20261227T182634.104130468Z-2-Gemini_Generated_Image_5e2f2fce2c46c8c1.jpeg': 'quiet-defiance.jpg',
-          'browser-download-20261227T182722.553915139Z-3-Gemini_Generated_Image_090ab66322f5309b.jpeg': 'melancholic-wanderer.jpg',
-          'browser-download-20261227T182846.911279362Z-4-Gemini_Generated_Image_386e804c17ebe995.jpeg': 'movie-night.jpg',
-          'browser-download-20261227T182941.516593470Z-5-Gemini_Generated_Image_aa59793a850a5c38.jpeg': 'mirror-neutral.jpg',
+          'browser-download-20261227T192148.089951216Z-6-Gemini_Generated_Image_206f826c898f1f1e.jpeg': 'natural-home-selfie-glow.jpg',
+          'browser-download-20261227T192254.020202681Z-7-Gemini_Generated_Image_cf63ad42c5f3a4ee.jpeg': 'sable-fur-coat-selfie.jpg',
+          'browser-download-20261227T192357.196731802Z-8-Gemini_Generated_Image_116c89ff7a86f53d.jpeg': 'burgundy-hooded-selfie.jpg',
+          'browser-download-20261227T192606.807614889Z-10-Gemini_Generated_Image_88fbd68b36d379e9.jpeg': 'long-curls-room-selfie.jpg',
+          'browser-download-20261227T192725.290885051Z-11-Gemini_Generated_Image_263b653536ba80d7.jpeg': 'peony-hidden-candid.jpg',
           }
           for src_name, dst_name in mapping.items():
               src = os.path.join('images', src_name)
@@ -44,4 +43,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add images
-          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Optimize images: max 900x900 JPEG quality 82' && git push; fi
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Optimize images: max 900x900 JPEG quality 82'; git push; fi
