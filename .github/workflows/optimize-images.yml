@@ -19,26 +19,15 @@ jobs:
           from PIL import Image, ImageOps
           import os
           mapping = {
-          'browser-download-20261227T193420.968085484Z-12-Gemini_Generated_Image_6479f8743991e256.jpeg': 'emerald-velvet-library-selfie.jpg',
-          'browser-download-20261227T193555.473040174Z-13-Gemini_Generated_Image_7f43f0f6f884e2f2.jpeg': 'coral-rooftop-golden-hour-selfie.jpg',
-          'browser-download-20261227T193657.976076724Z-14-Gemini_Generated_Image_ca73d5572140bc5d.jpeg': 'lavender-rainy-cafe-window-selfie.jpg',
-          'browser-download-20261227T193750.693659132Z-15-Gemini_Generated_Image_3d90c06d9ec44289.jpeg': 'scarlet-wool-coat-snow-selfie.jpg',
-          'browser-download-20261227T193845.780749873Z-16-Gemini_Generated_Image_4eb5be14f33f6636.jpeg': 'cobalt-denim-street-market-selfie.jpg',
-          'browser-download-20261227T193940.752575819Z-17-Gemini_Generated_Image_b8e7afa4b4c32f25.jpeg': 'peach-satin-garden-party-selfie.jpg',
-          'browser-download-20261227T194030.262967563Z-18-Gemini_Generated_Image_f5ebf4708d164d6d.jpeg': 'black-turtleneck-art-gallery-selfie.jpg',
-          'browser-download-20261227T194119.822791734Z-19-Gemini_Generated_Image_7a6bed3558f83c57.jpeg': 'mustard-knit-autumn-park-selfie.jpg',
-          'browser-download-20261227T194213.006072498Z-20-Gemini_Generated_Image_e2d5ee24a0f86b09.jpeg': 'teal-silk-terrace-evening-selfie.jpg',
-          'browser-download-20261227T194307.438511427Z-21-Gemini_Generated_Image_6af9c1a454db9c1d.jpeg': 'blush-pink-trench-spring-street-selfie.jpg',
-          'browser-download-20261227T194354.113592057Z-22-Gemini_Generated_Image_d5611fea1c43860d.jpeg': 'burgundy-velvet-theatre-lobby-selfie.jpg',
-          'browser-download-20261227T194444.620999199Z-23-Gemini_Generated_Image_43a58904c60afb10.jpeg': 'sage-linen-coastal-boardwalk-selfie.jpg',
-          'browser-download-20261227T194534.825061862Z-24-Gemini_Generated_Image_dd3faa529887de9c.jpeg': 'lilac-botanical-garden-selfie.jpg',
-          'browser-download-20261227T194629.770007037Z-25-Gemini_Generated_Image_23d5aad7b6503307.jpeg': 'cream-cable-knit-mountain-cabin-selfie.jpg',
-          'browser-download-20261227T194717.832700501Z-26-Gemini_Generated_Image_f134423bea70ed96.jpeg': 'turquoise-embroidered-festival-selfie.jpg',
-          'browser-download-20261227T194803.197149376Z-27-Gemini_Generated_Image_6830ea169c0dbccb.jpeg': 'royal-purple-palace-courtyard-selfie.jpg',
-          'browser-download-20261227T194851.157657074Z-28-Gemini_Generated_Image_dcf8c2f2ef2ccb11.jpeg': 'ivory-tweed-paris-street-selfie.jpg',
-          'browser-download-20261227T194940.900780169Z-29-Gemini_Generated_Image_2d59f260aeb0f421.jpeg': 'navy-floral-vintage-station-selfie.jpg',
-          'browser-download-20261227T195031.328512150Z-30-Gemini_Generated_Image_9b215f7c68b7fc18.jpeg': 'olive-linen-desert-resort-selfie.jpg',
-          'browser-download-20261227T195121.403386173Z-31-Gemini_Generated_Image_ff9825a0c2dbf822.jpeg': 'silver-grey-concert-hall-selfie.jpg',
+          'browser-download-20261227T195356.210683899Z-32-Gemini_Generated_Image_51db86fd19c3afd7.jpeg': 'pearl-staircase-ascent.jpg',
+          'browser-download-20261227T195549.593391607Z-33-Gemini_Generated_Image_233d8ebc662980a3.jpeg': 'chestnut-snow-embrace.jpg',
+          'browser-download-20261227T195721.677643946Z-34-Gemini_Generated_Image_7b39b70125ee2e0a.jpeg': 'berry-lip-selfie.jpg',
+          'browser-download-20261227T195856.794507213Z-35-Gemini_Generated_Image_6332a613ff3e3cd5.jpeg': 'red-knit-wall-solitude.jpg',
+          'browser-download-20261227T200027.940506356Z-36-Gemini_Generated_Image_04a167e46f1fdd15.jpeg': 'polka-dot-mirror-glamour.jpg',
+          'browser-download-20261227T200200.842028558Z-37-Gemini_Generated_Image_b31e0fbad0483bf9.jpeg': 'moody-angled-flash-portrait.jpg',
+          'browser-download-20261227T200333.971398156Z-38-Gemini_Generated_Image_e347286d645c8e73.jpeg': 'muted-turquoise-shore.jpg',
+          'browser-download-20261227T200508.827098025Z-39-Gemini_Generated_Image_c2abe2dbdcd487c5.jpeg': 'graphite-hoodie-intimacy.jpg',
+          'browser-download-20261227T200857.977396134Z-41-Gemini_Generated_Image_a6ded90c3754ad15.jpeg': 'moody-foliage-seated-portrait.jpg',
           }
           for src_name, dst_name in mapping.items():
               src = os.path.join('images', src_name)
@@ -58,4 +47,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add images
-          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Optimize images: max 900x900 JPEG quality 82' && git push; fi
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Optimize images: max 900x900 JPEG q82' && git push; fi
